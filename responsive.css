@@ -1,0 +1,463 @@
+/* ==========================================================================
+   FLUID SCALING (CLAMP) & RESPONSIVE OVERRIDES
+   Menyesuaikan ukuran Laptop (1280px-1440px), Tablet (768px-991px), & HP
+========================================================================== */
+
+/* 1. GLOBAL FLUID SPACING & TYPOGRAPHY (Berlaku di semua ukuran layar) */
+.lpm-hero {
+  /* Padding atas ditambah sedikit agar tidak tertutup fixed navbar */
+  padding: clamp(95px, 10vw, 120px) clamp(16px, 3vw, 24px)
+    clamp(40px, 5vw, 60px);
+}
+
+.lpm-hero-content {
+  gap: clamp(32px, 5vw, 64px);
+  padding: clamp(28px, 4.5vw, 56px);
+  border-radius: clamp(24px, 3vw, 40px);
+}
+
+.lpm-hero h1 {
+  /* Di laptop (1366px) akan berada di kisaran 2.3rem - 2.6rem (pas, tidak kebesaran) */
+  font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+  margin-bottom: clamp(16px, 2vw, 22px);
+}
+
+.lpm-hero-desc {
+  font-size: clamp(0.925rem, 1.1vw, 1.05rem);
+  line-height: 1.75;
+  margin-bottom: clamp(24px, 3vw, 32px);
+}
+
+.lpm-hero-list {
+  gap: clamp(10px, 1.5vw, 15px);
+  margin-bottom: clamp(24px, 3.5vw, 36px);
+}
+
+.lpm-hero-list li {
+  padding: clamp(12px, 1.4vw, 15px) clamp(14px, 1.6vw, 18px);
+  font-size: clamp(0.875rem, 1vw, 0.95rem);
+}
+
+.lpm-btn-primary,
+.lpm-btn-outline {
+  padding: clamp(13px, 1.4vw, 16px) clamp(22px, 2.4vw, 30px);
+  font-size: clamp(0.9rem, 1vw, 1rem);
+}
+
+/* Section Padding Fluid */
+.trust,
+.target-audience,
+.tsm-section,
+.lpm-varian,
+.lpm-process,
+.why-us,
+.faq {
+  padding-top: clamp(60px, 7.5vw, 95px);
+  padding-bottom: clamp(60px, 7.5vw, 95px);
+}
+
+.lpm-section-title h2,
+.tsm-heading h2,
+.cph-contact-title {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.25;
+}
+
+.lpm-section-title p,
+.tsm-heading p,
+.cph-contact-desc {
+  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+}
+
+/* Varian Produk Fluid */
+.lpm-varian-image {
+  padding: clamp(28px, 4vw, 52px);
+}
+
+.lpm-varian-content {
+  padding: clamp(28px, 4.5vw, 56px);
+}
+
+.lpm-varian-content h3 {
+  font-size: clamp(1.6rem, 2.6vw, 2.35rem);
+}
+
+/* CTA Section: Ganti fixed 100vh menjadi min-height agar tidak terpotong di laptop pendek/HP */
+.cta {
+  height: auto;
+  min-height: clamp(460px, 65vh, 680px);
+  padding: clamp(70px, 9vw, 110px) 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cta-wrapper h2 {
+  font-size: clamp(2rem, 4.2vw, 3.6rem);
+}
+
+.cta-wrapper p {
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+}
+
+/* ==========================================================================
+   BREAKPOINT 1: LAPTOP KECIL / DESKTOP SEDANG (Max-width: 1200px)
+   Mengatasi tampilan yang terasa terlalu besar / padat di layar 13-14 inch
+========================================================================== */
+@media (max-width: 1200px) {
+  .lpm-nav-container {
+    padding: 0 24px;
+  }
+
+  .lpm-hero-image::before {
+    width: 380px;
+    height: 380px;
+  }
+
+  .lpm-hero-image img {
+    max-width: 400px;
+  }
+
+  /* Trust items dari 5 kolom menjadi 3 kolom agar kartu tidak terlalu sempit */
+  .lpm-hero-trust {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 900px;
+  }
+
+  /* Alur maklon dikurangi padding sampingnya */
+  .lpm-process {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .lpm-circle {
+    width: 92px;
+    height: 92px;
+  }
+
+  .lpm-line {
+    top: 46px;
+  }
+
+  /* Why Us: 3 kolom tetap aman, tapi gap dan padding kartu dirapikan */
+  .why-grid {
+    gap: 20px;
+    padding: 0 12px;
+  }
+
+  .why-card {
+    padding: 28px;
+  }
+
+  /* Footer lebar diperluas sedikit dari 80% ke 92% agar tidak sempit */
+  .mh-footer-grid {
+    max-width: 92%;
+    gap: 28px;
+  }
+}
+
+/* ==========================================================================
+   BREAKPOINT 2: TABLET & IPAD (Max-width: 991px)
+   Layout 2 kolom diubah menjadi 1 kolom (stacked) dengan proporsi nyaman
+========================================================================== */
+@media (max-width: 991px) {
+  /* Navbar Mobile/Tablet Dropdown Styling */
+  .lpm-header .navbar {
+    height: 72px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(16px);
+  }
+
+  .navbar-collapse {
+    background: #fff;
+    padding: 20px 24px 28px;
+    margin-top: 12px;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--lpm-border);
+  }
+
+  .navbar-nav {
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .nav-link::after {
+    left: 0;
+    transform: none;
+  }
+
+  .lpm-btn-nav {
+    width: 100%;
+  }
+
+  /* Hero Section */
+  .lpm-hero-content {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+
+  .lpm-hero-image {
+    order: -1; /* Gambar produk pindah ke atas teks di tablet/HP agar langsung terlihat */
+    margin-bottom: 10px;
+  }
+
+  .lpm-hero-image::before {
+    width: 320px;
+    height: 320px;
+  }
+
+  .lpm-hero-image img {
+    max-width: 340px;
+  }
+
+  .lpm-hero-desc {
+    max-width: 100%;
+  }
+
+  /* Trust Section */
+  .lpm-hero-trust {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Target Audience */
+  .lpm-target-box {
+    grid-template-columns: 1fr;
+    margin: 40px auto 0;
+  }
+
+  /* Varian Produk */
+  .lpm-varian-box {
+    grid-template-columns: 1fr;
+    margin: 16px;
+    border-radius: 28px;
+  }
+
+  .lpm-varian-image img {
+    max-width: 360px;
+    border-radius: 32px;
+  }
+
+  /* Alur Maklon: Ubah dari horizontal 5 kolom menjadi vertical timeline */
+  .lpm-timeline {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    max-width: 540px;
+    margin: 0 auto;
+    text-align: left;
+  }
+
+  .lpm-line {
+    top: 20px;
+    bottom: 20px;
+    left: 40px;
+    width: 3px;
+    height: auto;
+  }
+
+  .lpm-item {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    column-gap: 20px;
+    align-items: start;
+    text-align: left;
+  }
+
+  .lpm-circle {
+    grid-row: 1 / span 3;
+    width: 80px;
+    height: 80px;
+    margin: 0;
+  }
+
+  .lpm-circle svg {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .step {
+    margin-top: 4px;
+  }
+
+  /* Why Us */
+  .why-grid {
+    grid-template-columns: repeat(2, 1fr);
+    margin: 40px auto 0;
+  }
+
+  /* Contact Section */
+  .cph-contact-wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  /* Footer */
+  .mh-footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 94%;
+  }
+}
+
+/* ==========================================================================
+   BREAKPOINT 3: HANDPHONE / MOBILE (Max-width: 576px)
+   Optimasi layar sempit (360px - 430px) agar tidak ada horizontal scroll
+========================================================================== */
+@media (max-width: 576px) {
+  .navbar-brand img {
+    height: 40px;
+  }
+
+  /* Hero Section */
+  .lpm-hero-content {
+    padding: 24px 20px;
+    border-radius: 24px;
+  }
+
+  .lpm-hero-content::after {
+    width: 120px;
+    height: 120px;
+    top: -20px;
+    right: -20px;
+  }
+
+  .lpm-hero-badge {
+    font-size: 0.8rem;
+    padding: 8px 14px;
+    margin-bottom: 16px;
+  }
+
+  .lpm-hero-image::before {
+    width: 240px;
+    height: 240px;
+  }
+
+  .lpm-hero-image img {
+    max-width: 260px;
+  }
+
+  /* List keunggulan di hero jadi 1 kolom di HP agar teks tidak terjepit */
+  .lpm-hero-list {
+    grid-template-columns: 1fr;
+  }
+
+  /* Tombol hero full width di HP agar mudah di-tap jempol */
+  .lpm-hero-button {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .lpm-btn-primary,
+  .lpm-btn-outline {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Trust Section */
+  .trust::before {
+    height: 70px;
+    top: -35px;
+  }
+
+  .lpm-hero-trust {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .lpm-trust-item {
+    min-height: auto;
+    padding: 20px 16px;
+  }
+
+  /* Target Audience */
+  .target-list,
+  .target-highlight {
+    padding: 24px 20px;
+    border-radius: 24px;
+  }
+
+  .target-list li {
+    font-size: 0.95rem;
+    gap: 12px;
+  }
+
+  /* Testimonials */
+  .tsm-card {
+    padding: 24px 20px;
+    border-radius: 22px;
+  }
+
+  /* Varian Tabs & Card */
+  .lpm-varian-tabs {
+    gap: 8px;
+    padding: 0 12px;
+  }
+
+  .lpm-varian-tabs button {
+    padding: 10px 16px;
+    font-size: 13px;
+    flex: 1 1 auto;
+  }
+
+  .lpm-chip span {
+    font-size: 12.5px;
+    padding: 8px 14px;
+  }
+
+  /* Alur Maklon */
+  .lpm-line {
+    left: 32px;
+  }
+
+  .lpm-item {
+    grid-template-columns: 64px 1fr;
+    column-gap: 16px;
+  }
+
+  .lpm-circle {
+    width: 64px;
+    height: 64px;
+  }
+
+  /* Why Us */
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* FAQ */
+  .faq-question {
+    padding: 18px 20px;
+    gap: 12px;
+  }
+
+  .faq-question span {
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+
+  .faq-answer p {
+    padding: 0 20px 20px;
+    font-size: 0.9rem;
+  }
+
+  /* Contact Form */
+  .cph-contact-info-card,
+  .cph-contact-form-card {
+    padding: 24px 20px;
+  }
+
+  .cph-contact-grid-2 {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  /* Footer */
+  .mh-footer-grid {
+    grid-template-columns: 1fr;
+    max-width: 100%;
+    padding: 24px 20px;
+  }
+
+  .mh-footer-map {
+    width: 100%;
+    max-width: 240px;
+  }
+}
