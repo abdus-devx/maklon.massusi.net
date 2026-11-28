@@ -1863,3 +1863,128 @@ footer {
 .mh-footer-map:hover {
   transform: scale(1.05);
 }
+
+/* ==========================================
+   RESOURCE CENTER
+========================================== */
+
+.lpm-resource {
+  padding: 100px 0;
+  background: linear-gradient(180deg, #f7faf7 0%, #ffffff 100%);
+}
+
+.lpm-resource .lpm-section-title {
+  max-width: 760px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.lpm-resource .lpm-section-title > span {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: #2e8b57;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.lpm-resource-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.lpm-resource-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 36px;
+  background: #fff;
+  border: 1px solid #e7eee9;
+  border-radius: 24px;
+  box-shadow: 0 12px 35px rgba(30, 70, 45, 0.06);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.lpm-resource-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(30, 70, 45, 0.11);
+}
+
+.lpm-resource-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 24px;
+  color: #2e8b57;
+  background: #edf7f0;
+  border-radius: 18px;
+}
+
+.lpm-resource-icon svg {
+  width: 27px;
+  height: 27px;
+}
+
+.lpm-resource-label {
+  margin-bottom: 10px;
+  color: #c9a227;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.lpm-resource-card h3 {
+  margin-bottom: 14px;
+  color: #1e293b;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.lpm-resource-card p {
+  margin-bottom: 28px;
+  color: #64748b;
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.lpm-resource-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: auto;
+  padding: 14px 20px;
+  color: #fff;
+  background: #2e8b57;
+  border: none;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.lpm-resource-btn:hover {
+  color: #fff;
+  background: #256f46;
+  transform: translateY(-2px);
+}
+
+.lpm-resource-btn svg {
+  width: 18px;
+  height: 18px;
+}

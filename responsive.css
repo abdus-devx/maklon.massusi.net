@@ -295,6 +295,16 @@
     grid-template-columns: repeat(2, 1fr);
     max-width: 94%;
   }
+
+  /* Resource Center */
+  .lpm-resource {
+    padding: 80px 0;
+  }
+
+  .lpm-resource-grid {
+    grid-template-columns: 1fr;
+    max-width: 600px;
+  }
 }
 
 /* ==========================================================================
@@ -459,5 +469,33 @@
   .mh-footer-map {
     width: 100%;
     max-width: 240px;
+  }
+
+  /* Resource Center */
+  .lpm-resource {
+    padding: 60px 0;
+  }
+
+  .lpm-resource .lpm-section-title {
+    margin-bottom: 32px;
+  }
+
+  .lpm-resource-card {
+    padding: 26px 22px;
+    border-radius: 20px;
+  }
+
+  .lpm-resource-card h3 {
+    font-size: 1.2rem;
+  }
+
+  .lpm-resource-card p {
+    font-size: 0.9rem;
+  }
+
+  .lpm-resource .lpm-container,
+  .lpm-varian .lpm-container .lpm-section-title {
+    padding-left: 20px;
+    padding-right: 20px;
   }
 }
