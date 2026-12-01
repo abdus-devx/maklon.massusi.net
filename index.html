@@ -1527,5 +1527,78 @@ FAQ SECTION
         </div>
       </div>
     </footer>
+    <!-- LEAD MAGNET MODAL -->
+    <div class="lpm-lead-modal" id="lpm-lead-modal">
+      <div class="lpm-lead-overlay" data-close-lead></div>
+
+      <div class="lpm-lead-dialog">
+        <button
+          type="button"
+          class="lpm-lead-close"
+          data-close-lead
+          aria-label="Tutup"
+        >
+          &times;
+        </button>
+
+        <div class="lpm-lead-heading">
+          <span class="lpm-lead-icon">
+            <i data-lucide="book-open"></i>
+          </span>
+
+          <h3>Dapatkan Materi Gratis</h3>
+          <p>
+            Isi data berikut untuk mendapatkan materi pilihan dari Massusi
+            Herbal Utama.
+          </p>
+        </div>
+
+        <form id="lpm-lead-form">
+          <input type="hidden" id="lpm-lead-material" name="Materi" />
+
+          <div class="lpm-lead-field">
+            <label for="lpm-lead-name">Nama Lengkap</label>
+            <input
+              type="text"
+              id="lpm-lead-name"
+              name="Nama"
+              placeholder="Masukkan nama lengkap"
+              required
+            />
+          </div>
+
+          <div class="lpm-lead-field">
+            <label for="lpm-lead-wa">Nomor WhatsApp</label>
+            <input
+              type="tel"
+              id="lpm-lead-wa"
+              name="WhatsApp"
+              placeholder="Contoh: 081234567890"
+              required
+            />
+          </div>
+
+          <div class="lpm-lead-field">
+            <label for="lpm-lead-email"> Email <span>(Opsional)</span> </label>
+            <input
+              type="email"
+              id="lpm-lead-email"
+              name="Email"
+              placeholder="nama@email.com"
+            />
+          </div>
+
+          <button type="submit" class="lpm-lead-submit">
+            <i data-lucide="download"></i>
+            Dapatkan Materi
+          </button>
+
+          <p class="lpm-lead-note">
+            Data Anda digunakan untuk keperluan pemberian materi dan komunikasi
+            terkait layanan Massusi.
+          </p>
+        </form>
+      </div>
+    </div>
   </body>
 </html>
