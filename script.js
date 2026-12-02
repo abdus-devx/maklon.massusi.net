@@ -325,6 +325,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const pdfFiles = {
     "Company Profile Massusi Herbal Utama": "assets/cp-massusi.pdf",
+    "Panduan Memulai Brand Herbal":
+      "assets/ebook-panduan-awal-bisnisherbal.pdf",
   };
 
   let selectedPdf = "";
