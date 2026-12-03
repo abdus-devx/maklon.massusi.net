@@ -1,197 +1,262 @@
-/* =====================================================
-   DOKTER LANDING PAGE — INTERACTIONS
-   ===================================================== */
+/* ==========================================================================
+   dokter.js — Desktop Motion, Reading Progress, Timeline & Lead Form
+   ========================================================================== */
 
-(() => {
+(function () {
   "use strict";
 
-  const drRoot = document.documentElement;
-  const drProgress = document.getElementById("dr-reading-progress");
-  const drTimeline = document.getElementById("dr-timeline");
-  const drLeadForm = document.getElementById("dr-lead-form");
-  const drFormStatus = document.getElementById("dr-form-status");
+  const prefersReducedMotion =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  drRoot.classList.add("dr-js");
+  /* 1. Reading Progress Bar (--dr-progress) */
+  function initReadingProgress() {
+    const progressEl = document.getElementById("dr-reading-progress");
+    if (!progressEl) return;
 
-  // Reading progress
-  let drTicking = false;
+    let ticking = false;
 
-  function drUpdateProgress() {
-    const drHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const drPercent =
-      drHeight > 0 ? Math.min(100, (window.scrollY / drHeight) * 100) : 0;
+    function updateProgress() {
+      const scrollTop =
+        window.scrollY || document.documentElement.scrollTop || 0;
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const ratio =
+        docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
 
-    if (drProgress) {
-      drProgress.style.width = `${drPercent}%`;
+      progressEl.style.setProperty("--dr-progress", ratio.toFixed(4));
+      ticking = false;
     }
 
-    if (drTimeline) {
-      const rect = drTimeline.getBoundingClientRect();
-      const progress = Math.min(
-        1,
-        Math.max(
-          0,
-          (window.innerHeight * 0.72 - rect.top) / drTimeline.offsetHeight,
-        ),
-      );
-
-      drTimeline.style.setProperty("--dr-timeline-progress", progress);
+    function onScroll() {
+      if (!ticking) {
+        window.requestAnimationFrame(updateProgress);
+        ticking = true;
+      }
     }
 
-    drTicking = false;
+    updateProgress();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
   }
 
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (!drTicking) {
-        requestAnimationFrame(drUpdateProgress);
-        drTicking = true;
-      }
-    },
-    { passive: true },
-  );
+  /* 2. Staggered Scroll Reveal via IntersectionObserver */
+  function initScrollReveal() {
+    const targets = document.querySelectorAll(
+      ".dr-section-meta, " +
+        ".dr-editorial-content, " +
+        ".dr-pullquote, " +
+        ".dr-role-owner, " +
+        ".dr-role-partner, " +
+        ".dr-timeline-item, " +
+        ".dr-reality-copy, " +
+        ".dr-about-brand, " +
+        ".dr-about-copy, " +
+        ".dr-fact, " +
+        ".dr-trust-content, " +
+        ".dr-product-row, " +
+        ".dr-faq-item, " +
+        ".dr-guide-cover, " +
+        ".dr-guide-copy, " +
+        ".dr-lead-form",
+    );
 
-  window.addEventListener("resize", drUpdateProgress);
-  drUpdateProgress();
+    if (!targets.length) return;
 
-  // Scroll reveal
-  const drRevealElements = document.querySelectorAll(`
-    .dr-section-meta,
-    .dr-editorial-grid,
-    .dr-possibility-heading,
-    .dr-possibility-body,
-    .dr-process-intro,
-    .dr-timeline-item,
-    .dr-reality-layout,
-    .dr-about-heading,
-    .dr-about-body,
-    .dr-fact,
-    .dr-trust-content,
-    .dr-products-heading,
-    .dr-product-row,
-    .dr-faq-heading,
-    .dr-faq-item,
-    .dr-guide-layout,
-    .dr-final-title
-  `);
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+      targets.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
 
-  const drReducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
+    const groupCounts = new Map();
+    targets.forEach((el) => {
+      const parent = el.parentElement;
+      const idx = groupCounts.get(parent) || 0;
+      groupCounts.set(parent, idx + 1);
+      el.setAttribute("data-dr-reveal", "");
+      el.style.setProperty("--dr-delay", `${Math.min(idx * 65, 260)}ms`);
+    });
 
-  if ("IntersectionObserver" in window && !drReducedMotion) {
-    const drObserver = new IntersectionObserver(
-      (entries, observer) => {
+    const observer = new IntersectionObserver(
+      (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add("dr-visible");
+            entry.target.classList.add("is-visible");
             observer.unobserve(entry.target);
           }
         });
       },
       {
         threshold: 0.12,
-        rootMargin: "0px 0px -45px 0px",
+        rootMargin: "0px 0px -36px 0px",
       },
     );
 
-    drRevealElements.forEach((element) => {
-      element.classList.add("dr-reveal");
-      drObserver.observe(element);
-    });
+    targets.forEach((el) => observer.observe(el));
   }
 
-  // FAQ accordion
-  const drFaqItems = document.querySelectorAll(".dr-faq-item");
+  /* 3. Highlight Active Timeline Item on Scroll */
+  function initTimelineHighlight() {
+    const items = Array.from(document.querySelectorAll(".dr-timeline-item"));
+    if (!items.length || !("IntersectionObserver" in window)) return;
 
-  drFaqItems.forEach((item) => {
-    item.addEventListener("toggle", () => {
-      if (!item.open) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            items.forEach((item) => item.classList.remove("is-active"));
+            entry.target.classList.add("is-active");
+          }
+        });
+      },
+      {
+        threshold: 0.55,
+      },
+    );
 
-      drFaqItems.forEach((other) => {
-        if (other !== item) {
-          other.open = false;
+    items.forEach((item) => observer.observe(item));
+  }
+
+  /* 4. Smooth Anchor Navigation & Form Focus */
+  function initAnchorLinks() {
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener("click", (e) => {
+        const href = anchor.getAttribute("href");
+        if (!href || href === "#") return;
+        const target = document.querySelector(href);
+        if (!target) return;
+
+        e.preventDefault();
+        target.scrollIntoView({
+          behavior: prefersReducedMotion ? "auto" : "smooth",
+          block: "start",
+        });
+
+        if (target.id === "dr-guide") {
+          const nameInput = document.getElementById("dr-name");
+          if (nameInput) {
+            window.setTimeout(
+              () => nameInput.focus({ preventScroll: true }),
+              360,
+            );
+          }
         }
       });
     });
-  });
+  }
 
-  // Lead magnet form
-  // Endpoint dikosongkan sampai backend siap.
-  const drLeadEndpoint = "";
+  /* 5. Lead Magnet Form Validation & Submission */
+  function normalizePhone(raw) {
+    const digits = String(raw || "").replace(/\D+/g, "");
+    if (!digits) return "";
+    if (digits.startsWith("62")) return digits;
+    if (digits.startsWith("0")) return "62" + digits.slice(1);
+    return digits;
+  }
 
-  if (drLeadForm) {
-    drLeadForm.addEventListener("submit", async (event) => {
-      event.preventDefault();
+  function initLeadForm() {
+    const form = document.getElementById("dr-lead-form");
+    const statusEl = document.getElementById("dr-form-status");
+    if (!form || !statusEl) return;
 
-      if (!drLeadForm.reportValidity()) return;
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const defaultBtnHtml = submitBtn ? submitBtn.innerHTML : "";
 
-      if (!drLeadEndpoint) {
-        if (drFormStatus) {
-          drFormStatus.textContent =
-            "Formulir belum terhubung. Silakan hubungi tim Massusi melalui WhatsApp untuk mendapatkan panduan.";
-        }
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const nameInput = document.getElementById("dr-name");
+      const waInput = document.getElementById("dr-whatsapp");
+      const profInput = document.getElementById("dr-profession");
+
+      const nama = nameInput ? nameInput.value.trim() : "";
+      const waRaw = waInput ? waInput.value.trim() : "";
+      const waClean = normalizePhone(waRaw);
+      const profesi = profInput ? profInput.value.trim() : "";
+
+      statusEl.classList.remove("is-error");
+
+      if (!nama) {
+        statusEl.classList.add("is-error");
+        statusEl.textContent = "Silakan isi nama lengkap Anda terlebih dahulu.";
+        if (nameInput) nameInput.focus();
         return;
       }
 
-      const button = drLeadForm.querySelector('[type="submit"]');
-      const originalText = button.innerHTML;
+      if (waClean.length < 10) {
+        statusEl.classList.add("is-error");
+        statusEl.textContent =
+          "Masukkan nomor WhatsApp yang valid (contoh: 081234567890).";
+        if (waInput) waInput.focus();
+        return;
+      }
 
-      const payload = Object.fromEntries(new FormData(drLeadForm).entries());
+      const endpoint = (form.dataset.endpoint || "/api/lead-magnet").trim();
+      const pdfUrl = (
+        form.dataset.pdfUrl || "/assets/ebook-panduan-awal-bisnisherbal.pdf"
+      ).trim();
 
-      button.disabled = true;
-      button.textContent = "Mengirim...";
-
-      if (drFormStatus) drFormStatus.textContent = "";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Memproses...";
+      }
 
       try {
-        const response = await fetch(drLeadEndpoint, {
+        const res = await fetch(endpoint, {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(payload),
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            nama,
+            whatsapp: waClean,
+            profesi,
+            source: window.location.pathname || "/dokter/",
+          }),
         });
 
-        if (!response.ok) {
-          throw new Error("Pengiriman gagal");
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
         }
 
-        const result = await response.json();
+        const data = await res.json().catch(() => ({}));
+        const downloadLink = data.pdfUrl || pdfUrl;
 
-        if (!result.success) {
-          throw new Error("Data belum berhasil dikirim");
-        }
-
-        if (drFormStatus) {
-          drFormStatus.textContent =
-            "Terima kasih. Data Anda berhasil dikirim.";
-        }
-
-        if (result.pdfUrl && drFormStatus) {
-          const link = document.createElement("a");
-
-          link.href = result.pdfUrl;
-          link.target = "_blank";
-          link.rel = "noopener";
-          link.className = "dr-inline-link";
-          link.textContent = "Buka Panduan Memulai Brand Herbal";
-
-          drFormStatus.appendChild(document.createElement("br"));
-          drFormStatus.appendChild(link);
-        }
-
-        drLeadForm.reset();
-      } catch (error) {
-        if (drFormStatus) {
-          drFormStatus.textContent =
-            "Maaf, formulir belum berhasil dikirim. Silakan coba kembali atau hubungi tim Massusi melalui WhatsApp.";
-        }
+        statusEl.innerHTML = `Terima kasih, ${escapeHtml(
+          nama,
+        )}. Data Anda sudah tercatat — <a href="${escapeAttribute(
+          downloadLink,
+        )}" target="_blank" rel="noopener">buka/unduh Panduan Memulai Brand Herbal di sini</a>.`;
+        form.reset();
+      } catch (_err) {
+        statusEl.classList.add("is-error");
+        statusEl.textContent =
+          "Pengiriman belum berhasil terhubung ke server. Silakan coba lagi atau hubungi tim Massusi melalui tombol konsultasi di bawah.";
       } finally {
-        button.disabled = false;
-        button.innerHTML = originalText;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = defaultBtnHtml;
+        }
       }
     });
   }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function escapeAttribute(str) {
+    return String(str).replace(/"/g, "&quot;");
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    initReadingProgress();
+    initScrollReveal();
+    initTimelineHighlight();
+    initAnchorLinks();
+    initLeadForm();
+  });
 })();

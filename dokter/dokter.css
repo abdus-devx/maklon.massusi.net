@@ -40,7 +40,7 @@
   --dr-font-italic: "Cormorant Garamond", Georgia, "Times New Roman", serif;
 
   /* Clamp Sizes (Ukuran Font, Spasi, dan Komponen) */
-  --dr-container-max: clamp(1040px, 84vw, 1240px);
+  --dr-container-max: clamp(1040px, 84vw, 1540px);
   --dr-container-pad: clamp(24px, 3.2vw, 44px);
   --dr-section-py: clamp(72px, 6.8vw, 112px);
   --dr-readable-measure: clamp(56ch, 62ch, 66ch);
@@ -301,23 +301,25 @@ p {
 }
 
 /* ==========================================================================
-   HERO SECTION
+   HERO SECTION — Asymmetric Inverted Editorial (Visual Left, Narrative Right)
    ========================================================================== */
 .dr-hero {
+  position: relative;
+  overflow: hidden;
   background:
     radial-gradient(
-      circle at 86% 18%,
-      rgba(29, 94, 255, 0.12),
-      transparent 44%
+      circle at 12% 16%,
+      rgba(96, 165, 250, 0.16),
+      transparent 42%
     ),
     radial-gradient(
-      circle at 75% 80%,
-      rgba(255, 190, 26, 0.14),
-      transparent 40%
+      circle at 92% 82%,
+      rgba(186, 230, 253, 0.28),
+      transparent 44%
     ),
-    linear-gradient(180deg, #ffffff 0%, #f5f9ff 100%);
+    linear-gradient(165deg, #eff6ff 0%, #ffffff 52%, #eaf4ff 100%);
   border-bottom: 1px solid var(--dr-border);
-  padding-top: clamp(32px, 3.2vw, 48px);
+  padding-top: clamp(36px, 3.6vw, 56px);
 }
 
 .dr-hero-inner {
@@ -326,92 +328,135 @@ p {
   margin-inline: auto;
   padding-inline: var(--dr-container-pad);
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr) auto;
-  gap: clamp(28px, 3vw, 48px);
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  gap: clamp(32px, 4vw, 64px);
   align-items: center;
   animation: drHeroEnter 0.75s var(--dr-ease-out) both;
 }
 
-.dr-hero-title {
-  margin: 0 0 clamp(16px, 1.4vw, 22px);
-  font-size: var(--dr-fs-h1);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  color: var(--dr-ink-strong);
-  max-width: 28ch;
-}
-
-.dr-hero-lead {
-  font-size: var(--dr-fs-lead);
-  color: var(--dr-ink-strong);
-  font-weight: 500;
-  max-width: var(--dr-readable-measure);
-}
-
-.dr-hero-description {
-  max-width: var(--dr-readable-measure);
-  margin-bottom: clamp(22px, 2vw, 30px);
-}
-
-.dr-hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: clamp(14px, 1.4vw, 22px);
-}
-
+/* Sisi Kiri: Frame Visual Editorial + Nomor Bab di Sudut Atas */
 .dr-hero-visual {
+  position: relative;
+  order: 1;
   margin: 0;
   background-color: var(--dr-bg-page);
   border: 1px solid var(--dr-border-blue);
-  border-radius: var(--dr-radius-lg);
-  padding: clamp(10px, 1vw, 14px);
+  border-radius: clamp(22px, 2vw, 32px) clamp(12px, 1vw, 18px)
+    clamp(22px, 2vw, 32px) clamp(12px, 1vw, 18px);
+  padding: clamp(12px, 1.1vw, 16px);
   box-shadow: var(--dr-shadow-card-lg);
-  animation: drFloatSlow 7s ease-in-out infinite;
+  animation: drFloatSlow 7.5s ease-in-out infinite;
 }
 
 .dr-hero-visual img {
   width: 100%;
-  aspect-ratio: 4 / 4.6;
+  aspect-ratio: 4 / 4.2;
   object-fit: cover;
-  border-radius: var(--dr-radius-md);
+  border-radius: clamp(14px, 1.2vw, 20px);
 }
 
 .dr-hero-visual figcaption {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding-top: clamp(10px, 0.9vw, 14px);
+  gap: 16px;
+  margin-top: clamp(12px, 1vw, 14px);
+  padding-top: clamp(10px, 0.9vw, 12px);
+  border-top: 1px solid var(--dr-border);
   font-size: var(--dr-fs-small);
-  font-weight: 500;
-  color: var(--dr-ink-muted);
+  font-weight: 600;
+  color: var(--dr-ink-strong);
 }
 
-.dr-hero-index {
+.dr-hero-visual figcaption span:last-child {
   font-family: var(--dr-font-italic);
   font-style: italic;
-  font-size: clamp(32px, 2.8vw, 44px);
-  font-weight: 600;
-  color: rgba(29, 94, 255, 0.25);
-  line-height: 1;
-  writing-mode: vertical-rl;
+  font-size: clamp(15px, 1.15vw, 18px);
+  color: var(--dr-blue);
 }
 
+/* Sisi Kanan: Narasi Editorial & Panel Aksi */
+.dr-hero-copy {
+  order: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.dr-hero-blue {
+  color: var(--dr-blue);
+}
+
+.dr-hero-copy .dr-eyebrow {
+  background-color: var(--dr-bg-tint);
+  border: 1px solid var(--dr-border-blue);
+  padding: clamp(6px, 0.5vw, 8px) clamp(12px, 1vw, 16px);
+  border-radius: 999px;
+}
+
+.dr-hero-title {
+  margin: 0 0 clamp(18px, 1.6vw, 24px);
+  font-size: var(--dr-fs-h1);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: var(--dr-ink-strong);
+  max-width: 100%;
+}
+
+.dr-hero-lead {
+  font-size: var(--dr-fs-lead);
+  line-height: 1.68;
+  color: var(--dr-ink-strong);
+  font-weight: 500;
+  margin-bottom: clamp(12px, 1.1vw, 16px);
+  padding-left: clamp(14px, 1.3vw, 20px);
+  border-left: 3px solid var(--dr-gold);
+  max-width: 100%;
+}
+
+.dr-hero-description {
+  font-size: var(--dr-fs-body);
+  line-height: 1.72;
+  color: var(--dr-ink-body);
+  margin-bottom: clamp(24px, 2.2vw, 32px);
+  max-width: 100%;
+}
+
+/* Dock Aksi Dibungkus Panel Halus Agar Terpisah Jelas dari Paragraf */
+.dr-hero-actions {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(14px, 1.5vw, 24px);
+  padding: clamp(14px, 1.3vw, 18px) clamp(18px, 1.6vw, 24px);
+  background-color: var(--dr-bg-soft);
+  border: 1px solid var(--dr-border-blue);
+  border-radius: var(--dr-radius-md);
+}
+
+/* Strip Bawah Hero */
 .dr-hero-foot {
   width: 100%;
   max-width: var(--dr-container-max);
-  margin: clamp(36px, 3.6vw, 56px) auto 0;
+  margin: clamp(40px, 3.8vw, 60px) auto 0;
   padding: clamp(14px, 1.2vw, 18px) var(--dr-container-pad);
-  border-top: 1px solid var(--dr-border);
+  border-top: 1px solid var(--dr-border-blue);
+  background-color: rgba(255, 255, 255, 0.72);
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 20px;
   font-size: var(--dr-fs-eyebrow);
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--dr-ink-muted);
+}
+
+.dr-hero-foot span:last-child {
+  color: var(--dr-blue-dark);
 }
 
 /* ==========================================================================
@@ -815,6 +860,7 @@ p {
 /* Chapter 08: FAQ */
 .dr-faq {
   background-color: var(--dr-bg-soft);
+  overflow: visible;
 }
 
 .dr-faq-layout {
@@ -822,6 +868,14 @@ p {
   grid-template-columns: minmax(0, 0.38fr) minmax(0, 0.62fr);
   gap: clamp(28px, 3.2vw, 52px);
   align-items: start;
+  overflow: visible;
+}
+
+.dr-faq-heading {
+  position: sticky;
+  top: clamp(28px, 3.2vw, 48px);
+  align-self: start;
+  z-index: 2;
 }
 
 .dr-faq-list {
@@ -883,6 +937,7 @@ p {
 /* Chapter 09: Reading Room & Lead Form */
 .dr-guide {
   background-color: var(--dr-bg-page);
+  overflow: visible;
 }
 
 .dr-guide-layout {
@@ -890,15 +945,23 @@ p {
   grid-template-columns: minmax(0, 0.4fr) minmax(0, 0.6fr);
   gap: clamp(28px, 3.4vw, 56px);
   align-items: start;
+  overflow: visible;
 }
 
 .dr-guide-cover {
-  background: linear-gradient(
-    155deg,
-    var(--dr-blue) 0%,
-    var(--dr-bg-navy) 100%
-  );
+  position: sticky;
+  top: clamp(28px, 3.2vw, 48px);
+  align-self: start;
+  z-index: 2;
+  background:
+    radial-gradient(
+      circle at 85% 18%,
+      rgba(255, 190, 26, 0.18),
+      transparent 42%
+    ),
+    linear-gradient(155deg, var(--dr-blue) 0%, var(--dr-bg-navy) 100%);
   color: var(--dr-ink-on-dark);
+  border-top: 4px solid var(--dr-gold-bright);
   border-radius: var(--dr-radius-lg);
   padding: clamp(24px, 2.4vw, 36px);
   box-shadow: var(--dr-shadow-card-lg);
@@ -906,11 +969,20 @@ p {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  transition:
+    transform 0.3s var(--dr-ease-out),
+    box-shadow 0.3s var(--dr-ease-out);
+}
+
+.dr-guide-cover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 26px 56px rgba(9, 31, 92, 0.24);
 }
 
 .dr-guide-cover-top,
 .dr-guide-cover-bottom {
   font-size: var(--dr-fs-eyebrow);
+  font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--dr-ink-on-dark-muted);
@@ -941,9 +1013,15 @@ p {
   font-weight: 500;
 }
 
+.dr-guide-points li::marker {
+  color: var(--dr-blue);
+  font-weight: 700;
+}
+
 .dr-lead-form {
-  background-color: var(--dr-bg-soft);
+  background: linear-gradient(180deg, #ffffff 0%, var(--dr-bg-soft) 100%);
   border: 1px solid var(--dr-border-blue);
+  border-top: 3px solid var(--dr-blue);
   border-radius: var(--dr-radius-lg);
   padding: clamp(22px, 2.2vw, 32px);
   box-shadow: var(--dr-shadow-card);
@@ -978,7 +1056,8 @@ p {
   color: var(--dr-ink-strong);
   transition:
     border-color 0.2s ease,
-    box-shadow 0.2s ease;
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
 }
 
 .dr-form-field input:focus {
@@ -995,17 +1074,32 @@ p {
 }
 
 .dr-form-status {
-  margin-top: 10px;
+  margin-top: 12px;
   margin-bottom: 0;
+  padding: 10px 14px;
+  border-radius: var(--dr-radius-sm);
   font-size: var(--dr-fs-small);
   font-weight: 600;
   color: var(--dr-blue-dark);
+  background-color: var(--dr-bg-tint);
+  border-left: 3px solid var(--dr-blue);
+}
+
+.dr-form-status:empty {
+  display: none;
 }
 
 .dr-form-status.is-error {
   color: #b91c1c;
+  background-color: #fef2f2;
+  border-left-color: #dc2626;
 }
 
+.dr-form-status a {
+  color: inherit;
+  text-decoration: underline;
+  font-weight: 700;
+}
 /* ==========================================================================
    FINAL CTA & FOOTER
    ========================================================================== */
@@ -1024,6 +1118,7 @@ p {
   max-width: var(--dr-container-max);
   margin-inline: auto;
   padding-inline: var(--dr-container-pad);
+  display: flex;
 }
 
 .dr-final .dr-section-meta {
@@ -1044,7 +1139,10 @@ p {
   color: var(--dr-ink-on-dark-muted);
   margin-bottom: clamp(22px, 2vw, 30px);
 }
-
+.mw-400 {
+  max-width: 400px;
+  width: 100%;
+}
 .dr-footer {
   margin-top: clamp(48px, 4.5vw, 72px);
   padding-top: clamp(20px, 2vw, 28px);
@@ -1075,6 +1173,10 @@ p {
 /* Floating mobile CTA hidden on desktop */
 .dr-mobile-contact {
   display: none;
+}
+
+.dr-credit {
+  font-size: 12px;
 }
 
 @media (prefers-reduced-motion: reduce) {
