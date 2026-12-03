@@ -156,7 +156,7 @@
 
   function initLeadForm() {
     const form = document.getElementById("dr-lead-form");
-    const statusEl = document.getElementById("dr-form-status");
+    const statusEl = document.getElementById("dr-form-feedback");
     if (!form || !statusEl) return;
 
     const submitBtn = form.querySelector('button[type="submit"]');
@@ -165,21 +165,21 @@
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
 
-      const nameInput = document.getElementById("dr-name");
+      const nameInput = document.getElementById("dr-nama");
       const waInput = document.getElementById("dr-whatsapp");
-      const profInput = document.getElementById("dr-profession");
+      const profInput = document.getElementById("dr-profesi");
 
-      const nama = nameInput ? nameInput.value.trim() : "";
-      const waRaw = waInput ? waInput.value.trim() : "";
+      const nama = nameInput?.value.trim() || "";
+      const waRaw = waInput?.value.trim() || "";
       const waClean = normalizePhone(waRaw);
-      const profesi = profInput ? profInput.value.trim() : "";
+      const profesi = profInput?.value.trim() || "";
 
       statusEl.classList.remove("is-error");
 
       if (!nama) {
         statusEl.classList.add("is-error");
         statusEl.textContent = "Silakan isi nama lengkap Anda terlebih dahulu.";
-        if (nameInput) nameInput.focus();
+        nameInput?.focus();
         return;
       }
 
@@ -187,11 +187,12 @@
         statusEl.classList.add("is-error");
         statusEl.textContent =
           "Masukkan nomor WhatsApp yang valid (contoh: 081234567890).";
-        if (waInput) waInput.focus();
+        waInput?.focus();
         return;
       }
 
       const endpoint = (form.dataset.endpoint || "/api/lead-magnet").trim();
+
       const pdfUrl = (
         form.dataset.pdfUrl || "/assets/ebook-panduan-awal-bisnisherbal.pdf"
       ).trim();
@@ -204,32 +205,38 @@
       try {
         const res = await fetch(endpoint, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+          },
           body: JSON.stringify({
-            nama,
-            whatsapp: waClean,
-            profesi,
-            source: window.location.pathname || "/dokter/",
+            Nama: nama,
+            WhatsApp: waClean,
+            Profesi: profesi,
+            Materi: "Panduan Memulai Brand Herbal untuk Dokter",
           }),
         });
 
-        if (!res.ok) {
-          throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        if (!res.ok || data.result !== "success") {
+          throw new Error(data.message || "Gagal menyimpan data");
         }
 
-        const data = await res.json().catch(() => ({}));
         const downloadLink = data.pdfUrl || pdfUrl;
 
         statusEl.innerHTML = `Terima kasih, ${escapeHtml(
           nama,
-        )}. Data Anda sudah tercatat — <a href="${escapeAttribute(
+        )}. Data Anda berhasil tercatat. <a href="${escapeAttribute(
           downloadLink,
-        )}" target="_blank" rel="noopener">buka/unduh Panduan Memulai Brand Herbal di sini</a>.`;
+        )}" target="_blank" rel="noopener">Buka / unduh Panduan Memulai Brand Herbal di sini</a>.`;
+
         form.reset();
-      } catch (_err) {
+      } catch (error) {
+        console.error("Lead Magnet Error:", error);
+
         statusEl.classList.add("is-error");
         statusEl.textContent =
-          "Pengiriman belum berhasil terhubung ke server. Silakan coba lagi atau hubungi tim Massusi melalui tombol konsultasi di bawah.";
+          "Pengiriman belum berhasil. Silakan coba kembali atau hubungi tim Massusi melalui tombol konsultasi di bawah.";
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;

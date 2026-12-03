@@ -7,7 +7,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { Nama, Email, WhatsApp, Materi } = req.body || {};
+    const { Nama, Email, WhatsApp, Materi, Profesi } = req.body || {};
 
     if (!Nama?.trim() || !WhatsApp?.trim() || !Materi?.trim()) {
       return res.status(400).json({
@@ -30,6 +30,7 @@ export default async function handler(req, res) {
       Nama: Nama.trim(),
       Email: (Email || "").trim(),
       WhatsApp: WhatsApp.trim(),
+      Profesi: (Profesi || "").trim(),
       Materi: Materi.trim(),
       Sumber: "Website Maklon Massusi",
     });
