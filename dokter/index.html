@@ -2,21 +2,17 @@
 <html lang="id">
   <head>
     <!-- Basic -->
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="language" content="Indonesian" />
     <meta name="author" content="CV Massusi Herbal Utama" />
 
     <!-- SEO -->
-    <title>
-      Maklon Herbal untuk Dokter | Bangun Brand Herbal Sendiri – Massusi
-    </title>
-
+    <title>Bangun Brand Herbal Anda Sendiri | CV Massusi Herbal Utama</title>
     <meta
       name="description"
-      content="Dokter ingin memiliki bisnis di luar praktik? Pelajari cara membangun brand produk herbal sendiri dengan dukungan mitra maklon profesional dari Massusi."
+      content="Pelajari peluang membangun brand produk herbal sendiri bersama mitra maklon profesional. Kenali proses pengembangan, produksi, legalitas, dan persiapan bisnis bersama Massusi."
     />
-
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="googlebot" content="index, follow" />
     <meta name="google" content="notranslate" />
@@ -24,19 +20,17 @@
     <link rel="canonical" href="https://maklon.massusi.net/dokter/" />
 
     <!-- Theme -->
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#1d5eff" />
     <meta name="color-scheme" content="light" />
 
     <!-- Favicon -->
-    <link rel="icon" href="../icon-massusi.png" type="image/png" />
+    <link rel="icon" href="/icon-massusi.png" type="image/png" />
 
-    <!-- Performance -->
+    <!-- Performance & Fonts (Poppins + Cormorant Garamond italic) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
-    <!-- Fonts -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600;1,700&family=Poppins:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
@@ -46,22 +40,13 @@
     <meta property="og:site_name" content="Massusi Herbal" />
     <meta
       property="og:title"
-      content="Dokter Bisa Membangun Brand Herbal Sendiri | Massusi"
+      content="The Doctor's Next Chapter — Bangun Brand Herbal Anda Sendiri"
     />
     <meta
       property="og:description"
-      content="Temukan langkah awal membangun bisnis brand produk herbal sendiri tanpa harus memiliki fasilitas produksi."
+      content="Sebuah langkah baru untuk mengembangkan gagasan bisnis di luar praktik profesional."
     />
     <meta property="og:url" content="https://maklon.massusi.net/dokter/" />
-
-    <!-- Twitter / X -->
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Maklon Herbal untuk Dokter | Massusi" />
-    <meta
-      name="twitter:description"
-      content="Pelajari peluang membangun brand produk herbal sendiri dengan dukungan mitra maklon profesional."
-    />
-
     <meta
       property="og:image"
       content="https://maklon.massusi.net/dokter/maklon-herbal-dokter.jpg"
@@ -71,13 +56,27 @@
     <meta property="og:image:type" content="image/jpeg" />
     <meta
       property="og:image:alt"
-      content="Peluang dokter membangun brand produk herbal sendiri bersama Massusi"
+      content="Suasana reflektif seorang profesional medis dalam ruang kerja untuk membangun brand herbal sendiri"
     />
 
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="The Doctor's Next Chapter — Bangun Brand Herbal Anda Sendiri"
+    />
+    <meta
+      name="twitter:description"
+      content="Membangun brand herbal sendiri dengan dukungan mitra maklon."
+    />
     <meta
       name="twitter:image"
       content="https://maklon.massusi.net/dokter/maklon-herbal-dokter.jpg"
     />
+
+    <!-- Stylesheets (Desktop First) -->
+    <link rel="stylesheet" href="dokter.css" />
+    <link rel="stylesheet" href="dokter-responsive.css" />
 
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -85,11 +84,35 @@
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "Organization",
+            "@id": "https://maklon.massusi.net/#organization",
+            "name": "CV Massusi Herbal Utama",
+            "url": "https://maklon.massusi.net/",
+            "logo": "https://maklon.massusi.net/images/logo-massusi.avif",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Nambangan, Selogiri",
+              "addressLocality": "Wonogiri",
+              "addressRegion": "Jawa Tengah",
+              "addressCountry": "ID"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://maklon.massusi.net/#website",
+            "url": "https://maklon.massusi.net/",
+            "name": "Massusi Herbal",
+            "publisher": {
+              "@id": "https://maklon.massusi.net/#organization"
+            },
+            "inLanguage": "id-ID"
+          },
+          {
             "@type": "WebPage",
             "@id": "https://maklon.massusi.net/dokter/#webpage",
             "url": "https://maklon.massusi.net/dokter/",
-            "name": "Maklon Herbal untuk Dokter | Bangun Brand Herbal Sendiri",
-            "description": "Panduan peluang membangun brand produk herbal sendiri bagi dokter dengan dukungan mitra maklon profesional.",
+            "name": "Bangun Brand Herbal Anda Sendiri | CV Massusi Herbal Utama",
+            "description": "Pelajari peluang membangun brand produk herbal sendiri bersama mitra maklon profesional. Kenali proses pengembangan, produksi, legalitas, dan persiapan bisnis bersama Massusi.",
             "inLanguage": "id-ID",
             "isPartOf": {
               "@id": "https://maklon.massusi.net/#website"
@@ -101,13 +124,11 @@
           {
             "@type": "Service",
             "@id": "https://maklon.massusi.net/dokter/#service",
-            "name": "Layanan Maklon Herbal",
-            "serviceType": "Jasa maklon dan pengembangan produk herbal",
-            "description": "Dukungan pengembangan formulasi dan produksi produk herbal untuk membangun brand sendiri.",
+            "name": "Layanan Maklon Herbal untuk Dokter",
+            "serviceType": "Jasa maklon dan pengembangan produk herbal (OEM, ODM, Private Label)",
+            "description": "Dukungan pengembangan formulasi, pembuatan sampel, produksi, kemasan, dan pendampingan legalitas produk herbal untuk membangun brand sendiri.",
             "provider": {
-              "@type": "Organization",
-              "name": "CV Massusi Herbal Utama",
-              "url": "https://maklon.massusi.net/"
+              "@id": "https://maklon.massusi.net/#organization"
             },
             "areaServed": {
               "@type": "Country",
@@ -118,35 +139,656 @@
         ]
       }
     </script>
-
-    <!-- CSS -->
-    <link rel="stylesheet" href="dokter.css" />
-    <link rel="stylesheet" href="dokter-responsive.css" />
   </head>
+  <body class="dr-page">
+    <div
+      class="dr-reading-progress"
+      id="dr-reading-progress"
+      aria-hidden="true"
+    ></div>
 
-  <body>
-    <!-- HEADER -->
+    <main class="dr-main">
+      <section class="dr-hero" id="dr-top">
+        <div class="dr-hero-inner">
+          <div class="dr-hero-copy">
+            <p class="dr-eyebrow">
+              THE DOCTOR'S NEXT CHAPTER <span>—</span> A BUSINESS PERSPECTIVE
+            </p>
+            <h1 class="dr-hero-title">
+              Anda Menghabiskan Bertahun-tahun Membangun Kepercayaan sebagai
+              Dokter.
+              <em
+                >Pernahkah Terpikir Membangun Sesuatu dengan Nama Anda
+                Sendiri?</em
+              >
+            </h1>
+            <p class="dr-hero-lead">
+              Di tengah kesibukan menjalani praktik, mungkin ada satu gagasan
+              yang pernah terlintas: bagaimana jika suatu hari Anda memiliki
+              brand produk herbal sendiri?
+            </p>
+            <p class="dr-hero-description">
+              Membangun bisnis produk tidak selalu berarti harus memiliki
+              pabrik, fasilitas produksi, atau tim teknis sendiri. Ada model
+              kerja sama yang memungkinkan Anda mengembangkan brand dengan
+              dukungan mitra produksi profesional.
+            </p>
+            <div class="dr-hero-actions">
+              <a class="dr-button dr-button-primary" href="#dr-possibility"
+                >Jelajahi Peluang Ini <span aria-hidden="true">↗</span></a
+              >
+              <a class="dr-text-link" href="#dr-guide"
+                >Baca Panduan Memulai Brand Herbal
+                <span aria-hidden="true">↓</span></a
+              >
+            </div>
+          </div>
+          <figure class="dr-hero-visual">
+            <img
+              src="maklon-herbal-dokter.jpg"
+              alt="Suasana reflektif seorang profesional medis dalam ruang kerja"
+              width="900"
+              height="1100"
+              fetchpriority="high"
+            />
+            <figcaption>
+              <span>01 / A NEW PERSPECTIVE</span
+              ><span>Beyond the practice</span>
+            </figcaption>
+          </figure>
+          <div class="dr-hero-index" aria-hidden="true">01</div>
+        </div>
+        <div class="dr-hero-foot">
+          <span>CV MASSUSI HERBAL UTAMA</span
+          ><span>AN INVITATION TO EXPLORE</span>
+        </div>
+      </section>
 
-    <!-- HERO -->
+      <section class="dr-section dr-recognition" id="dr-recognition">
+        <div class="dr-section-meta">
+          <span>CHAPTER 01</span><span>THE IDEA</span>
+        </div>
+        <div class="dr-editorial-grid">
+          <p class="dr-kicker">A THOUGHT WORTH EXPLORING</p>
+          <div class="dr-editorial-content">
+            <h2 class="dr-section-title">
+              Menjadi Dokter adalah Sebuah Perjalanan Panjang.
+              <em
+                >Tetapi Apakah Semua Gagasan Anda Harus Berhenti di Ruang
+                Praktik?</em
+              >
+            </h2>
+            <p>
+              Perjalanan menjadi dokter dibangun melalui waktu yang panjang. Ada
+              proses pendidikan, pengalaman klinis, tanggung jawab, dan
+              kepercayaan yang tumbuh dari interaksi dengan banyak orang.
+            </p>
+            <p>
+              Di antara jadwal praktik dan berbagai tanggung jawab profesional,
+              mungkin pernah muncul keinginan untuk mengembangkan sesuatu di
+              luar aktivitas klinis. Bukan untuk menggantikan profesi yang telah
+              dibangun, melainkan untuk membuka ruang bagi gagasan dan potensi
+              lain.
+            </p>
+            <p>
+              Salah satu gagasan itu bisa berupa brand produk herbal dengan
+              identitas, konsep, dan arah bisnis yang Anda rancang sendiri.
+            </p>
+            <blockquote class="dr-pullquote">
+              “Barangkali, yang selama ini belum Anda temukan bukanlah
+              keinginannya. Melainkan gambaran yang jelas tentang bagaimana
+              memulainya.”
+            </blockquote>
+          </div>
+        </div>
+      </section>
 
-    <!-- PELUANG BISNIS -->
+      <section class="dr-section dr-possibility" id="dr-possibility">
+        <div class="dr-section-meta">
+          <span>CHAPTER 02</span><span>THE POSSIBILITY</span>
+        </div>
+        <div class="dr-possibility-heading">
+          <p class="dr-kicker">A DIFFERENT WAY TO BUILD</p>
+          <h2 class="dr-section-title">
+            Bagaimana Jika Anda Bisa Memiliki Brand Produk Herbal
+            <em>Tanpa Harus Membangun Pabrik Sendiri?</em>
+          </h2>
+        </div>
+        <div class="dr-possibility-body">
+          <p class="dr-lead">
+            Dalam model maklon, Anda dapat berperan sebagai pemilik brand
+            sekaligus pengarah konsep bisnis. Sementara itu, mitra produksi
+            mendukung aspek teknis pengembangan dan pembuatan produk sesuai
+            kesepakatan.
+          </p>
+          <div class="dr-role-layout">
+            <div class="dr-role-owner">
+              <span class="dr-role-number">A</span>
+              <h3>Peran Anda sebagai pemilik brand</h3>
+              <p>
+                Menentukan gagasan produk, memahami kebutuhan pasar, membangun
+                identitas merek, serta merencanakan pemasaran dan distribusi.
+              </p>
+            </div>
+            <div class="dr-role-partner">
+              <span class="dr-role-number">B</span>
+              <h3>Dukungan mitra maklon</h3>
+              <ul class="dr-editorial-list">
+                <li>Pengembangan dan penyesuaian formulasi</li>
+                <li>Pembuatan serta evaluasi sampel</li>
+                <li>Proses produksi sesuai spesifikasi</li>
+                <li>Pendampingan kebutuhan legalitas produk</li>
+                <li>Desain dan persiapan kemasan</li>
+              </ul>
+            </div>
+          </div>
+          <p class="dr-note">
+            Kerja sama maklon membantu menangani kebutuhan teknis produksi,
+            tetapi tidak menghilangkan tanggung jawab pemilik brand dalam
+            mengelola dan mengembangkan bisnisnya.
+          </p>
+        </div>
+      </section>
 
-    <!-- MODEL BISNIS -->
+      <section class="dr-section dr-process" id="dr-process">
+        <div class="dr-section-meta">
+          <span>CHAPTER 03</span><span>HOW IT WORKS</span>
+        </div>
+        <div class="dr-process-intro">
+          <p class="dr-kicker">FROM IDEA TO BRAND</p>
+          <h2 class="dr-section-title">
+            Anda Tidak Harus Menguasai Seluruh Proses Produksi untuk
+            <em>Memulai Sebuah Brand.</em>
+          </h2>
+          <p>
+            Gagasan dapat dikembangkan melalui tahapan yang terarah. Setiap
+            tahap memiliki keputusan dan tanggung jawab yang perlu dibicarakan
+            bersama.
+          </p>
+        </div>
+        <div class="dr-timeline" id="dr-timeline">
+          <article class="dr-timeline-item">
+            <span class="dr-timeline-number">01</span>
+            <div>
+              <p class="dr-timeline-label">THE IDEA</p>
+              <h3>Gagasan</h3>
+              <p>
+                Anda menentukan arah brand, konsep produk, karakter calon
+                pelanggan, dan kebutuhan pasar yang ingin dijawab.
+              </p>
+            </div>
+          </article>
+          <article class="dr-timeline-item">
+            <span class="dr-timeline-number">02</span>
+            <div>
+              <p class="dr-timeline-label">DEVELOPMENT</p>
+              <h3>Pengembangan</h3>
+              <p>
+                Bersama mitra maklon, konsep diterjemahkan menjadi spesifikasi
+                dan formulasi produk. Sampel dapat dikembangkan untuk
+                dievaluasi.
+              </p>
+            </div>
+          </article>
+          <article class="dr-timeline-item">
+            <span class="dr-timeline-number">03</span>
+            <div>
+              <p class="dr-timeline-label">PRODUCTION</p>
+              <h3>Produksi</h3>
+              <p>
+                Produk dikembangkan dan diproduksi berdasarkan spesifikasi,
+                kesepakatan, serta persyaratan yang berlaku untuk kategori
+                produk tersebut.
+              </p>
+            </div>
+          </article>
+          <article class="dr-timeline-item">
+            <span class="dr-timeline-number">04</span>
+            <div>
+              <p class="dr-timeline-label">BRAND DEVELOPMENT</p>
+              <h3>Pengembangan Brand</h3>
+              <p>
+                Pemilik brand mengelola pemasaran, distribusi, komunikasi
+                pelanggan, dan evaluasi bisnis secara berkelanjutan.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
 
-    <!-- LANGKAH MEMULAI -->
+      <section class="dr-section dr-reality" id="dr-reality">
+        <div class="dr-section-meta">
+          <span>CHAPTER 04</span><span>A REALISTIC START</span>
+        </div>
+        <div class="dr-reality-layout">
+          <div class="dr-reality-heading">
+            <p class="dr-kicker">A NOTE ON PREPARATION</p>
+            <h2 class="dr-section-title">
+              Bisnis yang Baik Dimulai dari <em>Perencanaan yang Realistis.</em>
+            </h2>
+          </div>
+          <div class="dr-reality-copy">
+            <p class="dr-lead">
+              Memiliki brand sendiri adalah sebuah proses bisnis. Karena itu,
+              keputusan awal sebaiknya didasarkan pada pemahaman yang cukup,
+              bukan hanya antusiasme terhadap sebuah gagasan.
+            </p>
+            <p>
+              Kebutuhan investasi dapat berbeda untuk setiap proyek. Jenis
+              produk, kompleksitas formulasi, pilihan kemasan, jumlah produksi,
+              serta kebutuhan legalitas merupakan beberapa hal yang memengaruhi
+              perencanaan biaya.
+            </p>
+            <p>
+              Selain pengembangan dan produksi, pemilik brand perlu menyiapkan
+              strategi pemasaran, distribusi, pengelolaan persediaan, dan
+              layanan pelanggan. Kualitas produk juga perlu dijaga secara
+              konsisten.
+            </p>
+            <p class="dr-reality-emphasis">
+              Tidak ada hasil bisnis yang dapat dijamin. Yang dapat dilakukan
+              sejak awal adalah menyusun rencana, memahami kebutuhan, dan
+              mengambil keputusan berdasarkan informasi yang memadai.
+            </p>
+          </div>
+        </div>
+      </section>
 
-    <!-- TENTANG MASSUSI -->
+      <section class="dr-section dr-about" id="dr-about">
+        <div class="dr-section-meta">
+          <span>CHAPTER 05</span><span>THE PARTNER</span>
+        </div>
+        <div class="dr-about-heading">
+          <p class="dr-kicker">INTRODUCING MASSUSI</p>
+          <h2 class="dr-section-title">
+            Di Sini Peran <em>Mitra Produksi Menjadi Penting.</em>
+          </h2>
+        </div>
+        <div class="dr-about-body">
+          <div class="dr-about-brand">
+            <img
+              src="../images/logo-massusi.avif"
+              alt="Logo CV Massusi Herbal Utama"
+              width="180"
+              height="70"
+              loading="lazy"
+            />
+            <p>CV Massusi Herbal Utama</p>
+            <span>Nambangan, Selogiri, Wonogiri, Jawa Tengah</span>
+          </div>
+          <div class="dr-about-copy">
+            <p class="dr-lead">
+              CV Massusi Herbal Utama bergerak di bidang jasa maklon herbal,
+              mendukung pengembangan produk dari tahap formulasi hingga
+              produksi.
+            </p>
+            <p>
+              Layanan mencakup skema OEM, ODM, dan Private Label, dengan pilihan
+              bentuk sediaan seperti kapsul, serbuk oral, cairan dalam, cairan
+              luar, dan madu formulasi.
+            </p>
+            <p>
+              Dukungan pengembangan dapat meliputi pembuatan sampel, persiapan
+              desain kemasan, pendampingan kebutuhan legalitas, proses produksi,
+              hingga pengiriman sesuai kesepakatan. Kebutuhan dan persyaratan
+              setiap produk akan dibahas berdasarkan kategori serta
+              spesifikasinya.
+            </p>
+            <a
+              class="dr-inline-link"
+              href="https://maklon.massusi.net/"
+              target="_blank"
+              rel="noopener"
+              >Kenali Massusi lebih lanjut <span aria-hidden="true">↗</span></a
+            >
+          </div>
+        </div>
+        <div
+          class="dr-facts"
+          aria-label="Informasi pengalaman dan rekam jejak perusahaan"
+        >
+          <div class="dr-fact">
+            <strong>10<span>+</span></strong
+            ><span>Tahun pengalaman</span>
+          </div>
+          <div class="dr-fact">
+            <strong>100<span>+</span></strong
+            ><span>Produk diproduksi</span>
+          </div>
+          <div class="dr-fact">
+            <strong>29<span>+</span></strong
+            ><span>Produk terdaftar BPOM*</span>
+          </div>
+        </div>
+        <p class="dr-facts-note">
+          *Informasi pembaruan website perusahaan November 2026. Status BPOM dan
+          sertifikasi halal mengikuti masing-masing produk serta persyaratan
+          yang berlaku; tidak seluruh produk otomatis memiliki status yang sama.
+        </p>
+      </section>
 
-    <!-- KEPERCAYAAN MITRA -->
+      <section class="dr-section dr-trust" id="dr-trust">
+        <div class="dr-section-meta">
+          <span>CHAPTER 06</span><span>TRUST & PARTNERSHIP</span>
+        </div>
+        <div class="dr-trust-content">
+          <p class="dr-kicker">A RESPONSIBILITY WE VALUE</p>
+          <h2 class="dr-section-title">
+            Kepercayaan Adalah <em>Amanah yang Harus Dijaga.</em>
+          </h2>
+          <p class="dr-trust-quote">
+            “Bagi kami, kepercayaan bukan sekadar pencapaian, melainkan amanah
+            untuk terus menjaga kualitas produk, profesionalisme, dan hubungan
+            kemitraan jangka panjang.”
+          </p>
+          <p>
+            Alhamdulillah, kami bersyukur atas kepercayaan yang diberikan oleh
+            berbagai mitra kepada CV Massusi Herbal Utama. Kepercayaan tersebut
+            menjadi pengingat untuk terus memperhatikan kualitas bahan, proses
+            kerja, komunikasi, dan konsistensi dalam setiap kerja sama.
+          </p>
+        </div>
+      </section>
 
-    <!-- PERENCANAAN INVESTASI -->
+      <section class="dr-section dr-products" id="dr-products">
+        <div class="dr-section-meta">
+          <span>CHAPTER 07</span><span>PRODUCT POSSIBILITIES</span>
+        </div>
+        <div class="dr-products-heading">
+          <p class="dr-kicker">WHAT COULD YOU DEVELOP?</p>
+          <h2 class="dr-section-title">
+            Seperti Apa Produk yang <em>Ingin Anda Bangun?</em>
+          </h2>
+          <p>
+            Gagasan produk dapat dimulai dari kebutuhan pasar dan konsep yang
+            ingin Anda kembangkan. Bentuk sediaan akan disesuaikan dengan
+            karakter produk serta hasil pembahasan teknis.
+          </p>
+        </div>
+        <div class="dr-product-list">
+          <div class="dr-product-row">
+            <span>01</span>
+            <h3>Kapsul Herbal</h3>
+            <p>Untuk konsep produk dengan bentuk sediaan kapsul.</p>
+          </div>
+          <div class="dr-product-row">
+            <span>02</span>
+            <h3>Serbuk Oral</h3>
+            <p>Pengembangan produk berbentuk serbuk untuk konsumsi oral.</p>
+          </div>
+          <div class="dr-product-row">
+            <span>03</span>
+            <h3>Cairan Dalam</h3>
+            <p>Produk cair yang diformulasikan untuk penggunaan oral.</p>
+          </div>
+          <div class="dr-product-row">
+            <span>04</span>
+            <h3>Cairan Luar</h3>
+            <p>Produk cair untuk penggunaan luar sesuai peruntukannya.</p>
+          </div>
+          <div class="dr-product-row">
+            <span>05</span>
+            <h3>Madu Formulasi</h3>
+            <p>Pengembangan produk madu dengan konsep formulasi tertentu.</p>
+          </div>
+        </div>
+      </section>
 
-    <!-- FAQ -->
+      <section class="dr-section dr-faq" id="dr-faq">
+        <div class="dr-section-meta">
+          <span>CHAPTER 08</span><span>QUESTIONS & ANSWERS</span>
+        </div>
+        <div class="dr-faq-layout">
+          <div class="dr-faq-heading">
+            <p class="dr-kicker">BEFORE YOU BEGIN</p>
+            <h2 class="dr-section-title">
+              Sebelum Melangkah, Ada Beberapa Hal yang Mungkin Ingin
+              <em>Anda Ketahui.</em>
+            </h2>
+            <p>
+              Setiap rencana memiliki kebutuhan yang berbeda. Berikut beberapa
+              hal mendasar untuk membantu Anda memahami prosesnya.
+            </p>
+          </div>
+          <div class="dr-faq-list">
+            <details class="dr-faq-item">
+              <summary>
+                Apakah dokter bisa memiliki brand produk herbal sendiri?
+              </summary>
+              <div>
+                <p>
+                  Dokter dapat merencanakan kepemilikan brand produk herbal
+                  dengan memperhatikan ketentuan usaha, kategori produk,
+                  perizinan, serta tanggung jawab sebagai pemilik brand. Rencana
+                  dan bentuk kerja samanya dapat dibicarakan terlebih dahulu.
+                </p>
+              </div>
+            </details>
+            <details class="dr-faq-item">
+              <summary>Apakah harus memiliki pabrik sendiri?</summary>
+              <div>
+                <p>
+                  Tidak harus. Melalui kerja sama maklon, proses pengembangan
+                  dan produksi dapat dilakukan oleh mitra produksi. Pemilik
+                  brand tetap bertanggung jawab atas arah bisnis, pemasaran,
+                  distribusi, dan pengelolaan merek.
+                </p>
+              </div>
+            </details>
+            <details class="dr-faq-item">
+              <summary>
+                Apakah harus memiliki pengalaman di bidang herbal?
+              </summary>
+              <div>
+                <p>
+                  Pengalaman sebelumnya dapat membantu, tetapi hal mendasar yang
+                  perlu disiapkan adalah gagasan produk, pemahaman calon pasar,
+                  dan kemauan mempelajari proses serta ketentuan yang berlaku.
+                </p>
+              </div>
+            </details>
+            <details class="dr-faq-item">
+              <summary>Apakah bisa memulai dari satu jenis produk?</summary>
+              <div>
+                <p>
+                  Rencana satu jenis produk dapat menjadi titik awal diskusi.
+                  Kelayakan pengembangan, spesifikasi, dan jumlah produksi akan
+                  ditinjau berdasarkan jenis produk serta kebutuhan teknisnya.
+                </p>
+              </div>
+            </details>
+            <details class="dr-faq-item">
+              <summary>
+                Apakah Massusi dapat membantu pengembangan formulasi?
+              </summary>
+              <div>
+                <p>
+                  Massusi menyediakan dukungan pengembangan formulasi dan
+                  pembuatan sampel. Detail proses akan disesuaikan dengan
+                  konsep, bahan, karakter produk, dan kebutuhan yang dibahas
+                  bersama.
+                </p>
+              </div>
+            </details>
+            <details class="dr-faq-item">
+              <summary>Bagaimana proses BPOM dan sertifikasi halal?</summary>
+              <div>
+                <p>
+                  Kebutuhan dan jalur legalitas bergantung pada kategori serta
+                  persyaratan masing-masing produk. Tim dapat membantu
+                  mendiskusikan proses yang relevan. Status izin edar maupun
+                  sertifikasi tidak otomatis berlaku untuk semua produk.
+                </p>
+              </div>
+            </details>
+            <details class="dr-faq-item">
+              <summary>Bagaimana menentukan kebutuhan investasi?</summary>
+              <div>
+                <p>
+                  Biaya dipengaruhi jenis produk, formulasi, bahan, kemasan,
+                  jumlah produksi, dan kebutuhan legalitas. Estimasi yang lebih
+                  tepat dapat dibahas setelah konsep dan spesifikasi awal
+                  diketahui.
+                </p>
+              </div>
+            </details>
+            <details class="dr-faq-item">
+              <summary>
+                Apakah bisnis ini dapat dikelola bersamaan dengan praktik
+                dokter?
+              </summary>
+              <div>
+                <p>
+                  Hal tersebut bergantung pada waktu, tim, dan sistem
+                  pengelolaan yang Anda siapkan. Mitra maklon dapat mendukung
+                  aspek teknis produksi, tetapi pemasaran, distribusi, dan
+                  pengelolaan usaha tetap membutuhkan perhatian.
+                </p>
+              </div>
+            </details>
+            <details class="dr-faq-item">
+              <summary>
+                Bagaimana proses konsultasi dan memulai kerja sama?
+              </summary>
+              <div>
+                <p>
+                  Anda dapat menghubungi tim Massusi untuk menyampaikan gagasan
+                  awal. Diskusi dapat dimulai dari konsep produk, target pasar,
+                  bentuk sediaan, kebutuhan pengembangan, dan gambaran proses
+                  berikutnya.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
 
-    <!-- CTA -->
+      <section class="dr-section dr-guide" id="dr-guide">
+        <div class="dr-section-meta">
+          <span>CHAPTER 09</span><span>THE READING ROOM</span>
+        </div>
+        <div class="dr-guide-layout">
+          <div
+            class="dr-guide-cover"
+            aria-label="Sampul Panduan Memulai Brand Herbal"
+          >
+            <div class="dr-guide-cover-top">MASSUSI / FIELD NOTES</div>
+            <div class="dr-guide-cover-title">
+              Panduan<br /><em>Memulai</em><br />Brand Herbal
+            </div>
+            <div class="dr-guide-cover-bottom">
+              LANGKAH AWAL MEMBANGUN BISNIS HERBAL YANG BERKUALITAS
+            </div>
+          </div>
+          <div class="dr-guide-copy">
+            <p class="dr-kicker">A COMPLIMENTARY GUIDE</p>
+            <h2 class="dr-section-title">
+              Jika Anda Ingin Memahami Lebih Jauh,
+              <em>Mulailah dari Panduannya.</em>
+            </h2>
+            <p>
+              Pelajari hal-hal mendasar yang perlu dipahami sebelum membangun
+              brand herbal sendiri, mulai dari konsep produk, proses maklon,
+              legalitas, hingga persiapan bisnis.
+            </p>
+            <ul class="dr-guide-points">
+              <li>Memahami dasar pengembangan brand herbal</li>
+              <li>Mengenali tahapan kerja sama maklon</li>
+              <li>Mengetahui aspek legalitas dan persiapan bisnis</li>
+            </ul>
+            <form class="dr-lead-form" id="dr-lead-form" novalidate>
+              <div class="dr-form-field">
+                <label for="dr-name">Nama lengkap</label
+                ><input
+                  id="dr-name"
+                  name="nama"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="Nama Anda"
+                  required
+                />
+              </div>
+              <div class="dr-form-field">
+                <label for="dr-whatsapp">Nomor WhatsApp</label
+                ><input
+                  id="dr-whatsapp"
+                  name="whatsapp"
+                  type="tel"
+                  autocomplete="tel"
+                  inputmode="tel"
+                  placeholder="08xxxxxxxxxx"
+                  required
+                />
+              </div>
+              <div class="dr-form-field">
+                <label for="dr-profession"
+                  >Profesi / spesialisasi <span>(opsional)</span></label
+                ><input
+                  id="dr-profession"
+                  name="profesi"
+                  type="text"
+                  placeholder="Contoh: Dokter umum"
+                />
+              </div>
+              <button class="dr-button dr-button-primary" type="submit">
+                Dapatkan Panduan Gratis <span aria-hidden="true">↗</span>
+              </button>
+              <p class="dr-form-note">
+                Formulir ini perlu dihubungkan ke endpoint pengiriman sebelum
+                dapat menerima data. Data Anda tidak akan dikirim melalui
+                halaman ini dalam kondisi belum terintegrasi.
+              </p>
+              <p
+                class="dr-form-status"
+                id="dr-form-status"
+                role="status"
+                aria-live="polite"
+              ></p>
+            </form>
+          </div>
+        </div>
+      </section>
 
-    <!-- FOOTER -->
+      <section class="dr-final" id="dr-contact">
+        <div class="dr-section-meta">
+          <span>THE NEXT CHAPTER</span><span>LET'S START A CONVERSATION</span>
+        </div>
+        <p class="dr-kicker">YOUR IDEA, THE FIRST CONVERSATION</p>
+        <h2 class="dr-final-title">
+          Mungkin Ini Saatnya Mengembangkan Gagasan yang Selama Ini
+          <em>Hanya Anda Simpan.</em>
+        </h2>
+        <p>
+          Setiap brand memiliki perjalanan awal. Jika Anda memiliki gagasan
+          untuk mengembangkan produk herbal dengan merek sendiri, mari mulai
+          dengan diskusi yang terarah.
+        </p>
+        <a
+          class="dr-button dr-button-light"
+          href="https://wa.me/6281380580574?text=Assalamu%27alaikum%2C%20saya%20seorang%20dokter%20dan%20tertarik%20mempelajari%20peluang%20membangun%20brand%20produk%20herbal%20sendiri%20bersama%20Massusi.%20Saya%20ingin%20berdiskusi%20mengenai%20konsep%20produk%2C%20proses%20maklon%2C%20dan%20persiapan%20awal%20yang%20perlu%20saya%20ketahui."
+          target="_blank"
+          rel="noopener"
+          >Diskusikan Ide Brand Anda <span aria-hidden="true">↗</span></a
+        >
+        <footer class="dr-footer">
+          <div>
+            <strong>CV Massusi Herbal Utama</strong
+            ><span>Nambangan, Selogiri, Wonogiri, Jawa Tengah</span>
+          </div>
+          <a href="https://maklon.massusi.net/" target="_blank" rel="noopener"
+            >maklon.massusi.net ↗</a
+          >
+        </footer>
+      </section>
+    </main>
 
-    <script src="dokter.js"></script>
+    <a
+      class="dr-mobile-contact"
+      href="https://wa.me/6281380580574?text=Assalamu%27alaikum%2C%20saya%20seorang%20dokter%20dan%20tertarik%20mempelajari%20peluang%20membangun%20brand%20produk%20herbal%20sendiri%20bersama%20Massusi."
+      target="_blank"
+      rel="noopener"
+      >Diskusikan Ide Brand <span aria-hidden="true">↗</span></a
+    >
+    <script src="dokter.js" defer></script>
   </body>
 </html>

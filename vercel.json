@@ -1,0 +1,19 @@
+{
+  "rewrites": [
+    {
+      "source": "/dokter",
+      "destination": "/dokter/index.html"
+    },
+    {
+      "source": "/dokter/",
+      "destination": "/dokter/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/mitra-dokter",
+      "destination": "/dokter",
+      "permanent": true
+    }
+  ]
+}
