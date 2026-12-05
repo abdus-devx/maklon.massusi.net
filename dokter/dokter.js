@@ -156,7 +156,7 @@
 
   function initLeadForm() {
     const form = document.getElementById("dr-lead-form");
-    const statusEl = document.getElementById("dr-form-feedback");
+    const statusEl = document.getElementById("dr-form-status");
     if (!form || !statusEl) return;
 
     const submitBtn = form.querySelector('button[type="submit"]');
@@ -165,9 +165,9 @@
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
 
-      const nameInput = document.getElementById("dr-nama");
+      const nameInput = document.getElementById("dr-name");
       const waInput = document.getElementById("dr-whatsapp");
-      const profInput = document.getElementById("dr-profesi");
+      const profInput = document.getElementById("dr-profession");
 
       const nama = nameInput?.value.trim() || "";
       const waRaw = waInput?.value.trim() || "";
