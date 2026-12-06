@@ -194,7 +194,7 @@
       const endpoint = (form.dataset.endpoint || "/api/lead-magnet").trim();
 
       const pdfUrl = (
-        form.dataset.pdfUrl || "/assets/ebook-panduan-awal-bisnisherbal.pdf"
+        form.dataset.pdfUrl || "/assets/Panduan-Dokter-Herbal.pdf"
       ).trim();
 
       if (submitBtn) {
