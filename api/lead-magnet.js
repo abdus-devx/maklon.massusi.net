@@ -7,12 +7,40 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { Nama, Email, WhatsApp, Materi, Profesi } = req.body || {};
+    const {
+      FormType,
+      Nama,
+      Email,
+      WhatsApp,
+      Materi,
+      Profesi,
+      LandingPage,
+      Source,
+      Medium,
+      Campaign,
+    } = req.body || {};
 
-    if (!Nama?.trim() || !WhatsApp?.trim() || !Materi?.trim()) {
+    // Kompatibilitas: permintaan lama dianggap sebagai submit lead.
+    const formType = FormType || "LeadMagnetSubmit";
+
+    if (!["LeadMagnetSubmit", "LeadMagnetDownload"].includes(formType)) {
       return res.status(400).json({
         result: "error",
-        message: "Data wajib belum lengkap",
+        message: "Jenis permintaan tidak valid",
+      });
+    }
+
+    if (!WhatsApp?.trim() || !Materi?.trim()) {
+      return res.status(400).json({
+        result: "error",
+        message: "WhatsApp dan materi wajib diisi",
+      });
+    }
+
+    if (formType === "LeadMagnetSubmit" && !Nama?.trim()) {
+      return res.status(400).json({
+        result: "error",
+        message: "Nama wajib diisi",
       });
     }
 
@@ -23,16 +51,20 @@ export default async function handler(req, res) {
     }
 
     const formData = new URLSearchParams({
-      FormType: "LeadMagnet",
+      FormType: formType,
       Tanggal: new Date().toLocaleString("id-ID", {
         timeZone: "Asia/Jakarta",
       }),
-      Nama: Nama.trim(),
+      Nama: (Nama || "").trim(),
       Email: (Email || "").trim(),
       WhatsApp: WhatsApp.trim(),
       Profesi: (Profesi || "").trim(),
       Materi: Materi.trim(),
       Sumber: "Website Maklon Massusi",
+      LandingPage: (LandingPage || "").trim(),
+      Source: (Source || "unknown").trim(),
+      Medium: (Medium || "").trim(),
+      Campaign: (Campaign || "").trim(),
     });
 
     const response = await fetch(scriptUrl, {
@@ -49,6 +81,10 @@ export default async function handler(req, res) {
 
     return res.status(200).json({
       result: "success",
+      ...(result.idLead ? { idLead: result.idLead } : {}),
+      ...(result.totalDownload !== undefined
+        ? { totalDownload: result.totalDownload }
+        : {}),
     });
   } catch (error) {
     console.error("Lead Magnet Error:", error);
