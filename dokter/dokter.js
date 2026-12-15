@@ -162,6 +162,17 @@
     const submitBtn = form.querySelector('button[type="submit"]');
     const defaultBtnHtml = submitBtn ? submitBtn.innerHTML : "";
 
+    const params = new URLSearchParams(window.location.search);
+
+    const attribution = {
+      LandingPage: window.location.pathname,
+      Source:
+        params.get("utm_source") ||
+        (document.referrer ? new URL(document.referrer).hostname : "direct"),
+      Medium: params.get("utm_medium") || "",
+      Campaign: params.get("utm_campaign") || "",
+    };
+
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
 
@@ -170,8 +181,7 @@
       const profInput = document.getElementById("dr-profession");
 
       const nama = nameInput?.value.trim() || "";
-      const waRaw = waInput?.value.trim() || "";
-      const waClean = normalizePhone(waRaw);
+      const waClean = normalizePhone(waInput?.value.trim() || "");
       const profesi = profInput?.value.trim() || "";
 
       statusEl.classList.remove("is-error");
@@ -192,7 +202,6 @@
       }
 
       const endpoint = (form.dataset.endpoint || "/api/lead-magnet").trim();
-
       const pdfUrl = (
         form.dataset.pdfUrl || "/assets/Panduan-Dokter-Herbal.pdf"
       ).trim();
@@ -209,10 +218,12 @@
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
+            FormType: "LeadMagnetSubmit",
             Nama: nama,
             WhatsApp: waClean,
             Profesi: profesi,
             Materi: "Panduan Memulai Brand Herbal untuk Dokter",
+            ...attribution,
           }),
         });
 
@@ -222,13 +233,40 @@
           throw new Error(data.message || "Gagal menyimpan data");
         }
 
+        // Simpan identitas lead untuk pencatatan download.
+        const downloadData = {
+          WhatsApp: waClean,
+          Materi: "Panduan Memulai Brand Herbal untuk Dokter",
+          ...attribution,
+        };
+
         const downloadLink = data.pdfUrl || pdfUrl;
 
         statusEl.innerHTML = `Terima kasih, ${escapeHtml(
           nama,
         )}. Data Anda berhasil tercatat. <a href="${escapeAttribute(
           downloadLink,
-        )}" target="_blank" rel="noopener">Buka / unduh Panduan Memulai Brand Herbal di sini</a>.`;
+        )}" target="_blank" rel="noopener" id="dr-pdf-download">Buka / unduh Panduan Memulai Brand Herbal di sini</a>.`;
+
+        const pdfLink = document.getElementById("dr-pdf-download");
+
+        if (pdfLink) {
+          pdfLink.addEventListener("click", () => {
+            fetch(endpoint, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              keepalive: true,
+              body: JSON.stringify({
+                FormType: "LeadMagnetDownload",
+                ...downloadData,
+              }),
+            }).catch((error) => {
+              console.error("Download Log Error:", error);
+            });
+          });
+        }
 
         form.reset();
       } catch (error) {
