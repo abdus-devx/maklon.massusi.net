@@ -242,11 +242,23 @@
 
         const downloadLink = data.pdfUrl || pdfUrl;
 
-        statusEl.innerHTML = `Terima kasih, ${escapeHtml(
-          nama,
-        )}. Data Anda berhasil tercatat. <a href="${escapeAttribute(
-          downloadLink,
-        )}" target="_blank" rel="noopener" id="dr-pdf-download">Buka / unduh Panduan Memulai Brand Herbal di sini</a>.`;
+        statusEl.innerHTML = `
+          <div class="dr-download-success">
+            <strong>Terima kasih, ${escapeHtml(nama)}!</strong>
+            <p>Data Anda berhasil tercatat. Panduan sudah siap diunduh.</p>
+            <a
+              href="${escapeAttribute(downloadLink)}"
+              target="_blank"
+              rel="noopener"
+              id="dr-pdf-download"
+              class="dr-download-button"
+            >
+              <span aria-hidden="true">↓</span>
+              Buka & Unduh Panduan PDF
+            </a>
+            <small>PDF akan terbuka dan otomatis diunduh.</small>
+          </div>
+        `;
 
         const pdfLink = document.getElementById("dr-pdf-download");
 

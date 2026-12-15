@@ -1197,3 +1197,46 @@ p {
     transform: none;
   }
 }
+
+/* Tombol Unduh Asset Panduan PDF */
+
+.dr-download-success {
+  display: grid;
+  gap: 10px;
+}
+
+.dr-download-success strong {
+  color: #1769aa;
+  font-size: 1.05rem;
+}
+
+.dr-download-success p {
+  margin: 0;
+}
+
+.dr-download-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: fit-content;
+  padding: 13px 22px;
+  border-radius: 8px;
+  background: #1769aa;
+  color: #fff !important;
+  font-weight: 700;
+  text-decoration: none !important;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.dr-download-button:hover {
+  background: #12558c;
+  transform: translateY(-2px);
+}
+
+.dr-download-success small {
+  color: #64748b;
+  font-size: 0.8rem;
+}
