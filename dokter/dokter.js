@@ -165,7 +165,8 @@
     const params = new URLSearchParams(window.location.search);
 
     const attribution = {
-      LandingPage: window.location.pathname,
+      LandingPage:
+        window.location.hostname + window.location.pathname.replace(/\/$/, ""),
       Source:
         params.get("utm_source") ||
         (document.referrer ? new URL(document.referrer).hostname : "direct"),
