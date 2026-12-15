@@ -8,7 +8,7 @@ export default async function handler(req, res) {
 
   try {
     const {
-      FormType,
+      FormType = "LeadMagnetSubmit",
       Nama,
       Email,
       WhatsApp,
@@ -20,27 +20,26 @@ export default async function handler(req, res) {
       Campaign,
     } = req.body || {};
 
-    // Kompatibilitas: permintaan lama dianggap sebagai submit lead.
-    const formType = FormType || "LeadMagnetSubmit";
+    const normalizedWhatsApp = String(WhatsApp || "").replace(/\D+/g, "");
 
-    if (!["LeadMagnetSubmit", "LeadMagnetDownload"].includes(formType)) {
+    if (!normalizedWhatsApp || !Materi?.trim()) {
       return res.status(400).json({
         result: "error",
-        message: "Jenis permintaan tidak valid",
+        message: "Data wajib belum lengkap",
       });
     }
 
-    if (!WhatsApp?.trim() || !Materi?.trim()) {
-      return res.status(400).json({
-        result: "error",
-        message: "WhatsApp dan materi wajib diisi",
-      });
-    }
-
-    if (formType === "LeadMagnetSubmit" && !Nama?.trim()) {
+    if (FormType === "LeadMagnetSubmit" && !Nama?.trim()) {
       return res.status(400).json({
         result: "error",
         message: "Nama wajib diisi",
+      });
+    }
+
+    if (!["LeadMagnetSubmit", "LeadMagnetDownload"].includes(FormType)) {
+      return res.status(400).json({
+        result: "error",
+        message: "FormType tidak valid",
       });
     }
 
@@ -51,20 +50,20 @@ export default async function handler(req, res) {
     }
 
     const formData = new URLSearchParams({
-      FormType: formType,
+      FormType,
       Tanggal: new Date().toLocaleString("id-ID", {
         timeZone: "Asia/Jakarta",
       }),
       Nama: (Nama || "").trim(),
       Email: (Email || "").trim(),
-      WhatsApp: WhatsApp.trim(),
+      WhatsApp: normalizedWhatsApp,
       Profesi: (Profesi || "").trim(),
       Materi: Materi.trim(),
-      Sumber: "Website Maklon Massusi",
       LandingPage: (LandingPage || "").trim(),
       Source: (Source || "unknown").trim(),
       Medium: (Medium || "").trim(),
       Campaign: (Campaign || "").trim(),
+      Sumber: "Website Maklon Massusi",
     });
 
     const response = await fetch(scriptUrl, {
@@ -81,10 +80,8 @@ export default async function handler(req, res) {
 
     return res.status(200).json({
       result: "success",
-      ...(result.idLead ? { idLead: result.idLead } : {}),
-      ...(result.totalDownload !== undefined
-        ? { totalDownload: result.totalDownload }
-        : {}),
+      idLead: result.idLead || null,
+      totalDownload: result.totalDownload ?? null,
     });
   } catch (error) {
     console.error("Lead Magnet Error:", error);
