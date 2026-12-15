@@ -252,6 +252,7 @@
 
         if (pdfLink) {
           pdfLink.addEventListener("click", () => {
+            // Catat aktivitas download.
             fetch(endpoint, {
               method: "POST",
               headers: {
@@ -265,6 +266,16 @@
             }).catch((error) => {
               console.error("Download Log Error:", error);
             });
+
+            // Picu download otomatis melalui endpoint.
+            const autoDownloadLink = document.createElement("a");
+
+            autoDownloadLink.href = "/api/download-doctor-guide";
+            autoDownloadLink.style.display = "none";
+
+            document.body.appendChild(autoDownloadLink);
+            autoDownloadLink.click();
+            autoDownloadLink.remove();
           });
         }
 
